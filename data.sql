@@ -120,8 +120,99 @@ CREATE TABLE Enrollments (
     FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)
 );
 
+INSERT INTO Enrollments (StudentID, CourseID, EnrollmentDate)
+VALUES
+(1, 101, '2023-07-10'),
+(2, 102, '2023-07-12'),
+(3, 103, '2022-08-15'),
+(4, 104, '2023-07-10'),
+(5, 105, '2024-01-05'),
+(6, 106, '2023-07-15'),
+(7, 107, '2022-08-20'),
+(8, 108, '2024-01-10'),
+(9, 109, '2023-07-18'),
+(10, 110, '2022-08-12'),
+(11, 111, '2024-01-08'),
+(12, 112, '2023-07-20'),
+(13, 113, '2022-08-18'),
+(14, 114, '2024-01-12'),
+(15, 115, '2023-07-22'),
+(16, 116, '2022-08-25'),
+(17, 117, '2024-01-15'),
+(18, 118, '2023-07-25'),
+(19, 119, '2022-08-28'),
+(20, 120, '2024-01-18'),
+(1, 103, '2023-07-15'),
+(2, 104, '2023-07-16'),
+(3, 107, '2022-08-20'),
+(4, 106, '2023-07-18'),
+(5, 109, '2024-01-10'),
+(6, 110, '2023-07-20'),
+(7, 113, '2022-08-25'),
+(8, 115, '2024-01-15'),
+(9, 101, '2023-07-22'),
+(10, 102, '2022-08-18'),
+(11, 105, '2024-01-12'),
+(12, 108, '2023-07-25'),
+(13, 111, '2022-08-22'),
+(14, 112, '2024-01-20'),
+(15, 114, '2023-07-28'),
+(16, 117, '2022-08-30'),
+(17, 118, '2024-01-22'),
+(18, 119, '2023-07-30'),
+(19, 120, '2022-09-01'),
+(20, 116, '2024-01-25');
+
 SELECT * FROM Students WHERE YEAR(EnrollmentDate) > 2022;
 
 SELECT * FROM courses WHERE DepartmentID=4 LIMIT 5;
- 
+
+SELECT
+    e.EnrollmentID,
+    s.FirstName,
+    s.LastName,
+    c.CourseName,
+    e.EnrollmentDate
+FROM Enrollments e
+JOIN Students s ON e.StudentID = s.StudentID
+JOIN Courses c ON e.CourseID = c.CourseID
+WHERE c.CourseID=101;
+
+SELECT * FROM courses WHERE DepartmentID=4 LIMIT 5;
+SELECT
+    e.EnrollmentID,
+    s.FirstName,
+    s.LastName,
+    c.CourseName,
+    e.EnrollmentDate
+FROM Enrollments e
+JOIN Students s ON e.StudentID = s.StudentID
+JOIN Courses c ON e.CourseID = c.CourseID
+WHERE c.CourseID=107;
+
+SELECT * FROM courses WHERE DepartmentID=4 LIMIT 5;
+SELECT
+    e.EnrollmentID,
+    s.FirstName,
+    s.LastName,
+    c.CourseName,
+    e.EnrollmentDate
+FROM Enrollments e
+JOIN Students s ON e.StudentID = s.StudentID
+JOIN Courses c ON e.CourseID = c.CourseID
+WHERE c.CourseID=101 OR 107;
+
+SELECT AVG(Credits) AS Average_of_All_Courses FROM Courses;
+
+SELECT * FROM Instructors WHERE DepartmentID=1;
+
+SELECT
+    DepartmentID,DepartmentName,
+    (SELECT COUNT(StudentID)
+     FROM Enrollments e
+     JOIN Courses c ON e.CourseID = c.CourseID
+     WHERE c.DepartmentID = d.DepartmentID
+    ) AS Number_of_Students
+FROM Departments d;
+
 
