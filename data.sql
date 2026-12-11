@@ -168,35 +168,38 @@ SELECT * FROM Students WHERE YEAR(EnrollmentDate) > 2022;
 SELECT * FROM courses WHERE DepartmentID=4 LIMIT 5;
 
 SELECT
-    e.EnrollmentID,
-    s.FirstName,
-    s.LastName,
-    c.CourseName,
-    e.EnrollmentDate
+e.EnrollmentID,
+s.FirstName,
+s.LastName,
+c.CourseName,
+e.EnrollmentDate
 FROM Enrollments e
 JOIN Students s ON e.StudentID = s.StudentID
 JOIN Courses c ON e.CourseID = c.CourseID
 WHERE c.CourseID=101;
 
-SELECT * FROM courses WHERE DepartmentID=4 LIMIT 5;
-SELECT
-    e.EnrollmentID,
-    s.FirstName,
-    s.LastName,
-    c.CourseName,
-    e.EnrollmentDate
-FROM Enrollments e
-JOIN Students s ON e.StudentID = s.StudentID
-JOIN Courses c ON e.CourseID = c.CourseID
-WHERE c.CourseID=107;
+SELECT CourseID,COUNT(StudentID) AS Total_Students FROM Enrollments GROUP by CourseID HAVING COUNT(StudentID)>5;
+
 
 SELECT * FROM courses WHERE DepartmentID=4 LIMIT 5;
 SELECT
-    e.EnrollmentID,
-    s.FirstName,
-    s.LastName,
-    c.CourseName,
-    e.EnrollmentDate
+e.EnrollmentID,
+s.FirstName,
+s.LastName,
+c.CourseName,
+e.EnrollmentDate
+FROM Enrollments e
+JOIN Students s ON e.StudentID = s.StudentID
+JOIN Courses c ON e.CourseID = c.CourseID
+WHERE c.CourseID=101 AND 107;
+
+SELECT * FROM courses WHERE DepartmentID=4 LIMIT 5;
+SELECT
+e.EnrollmentID,
+s.FirstName,
+s.LastName,
+c.CourseName,
+e.EnrollmentDate
 FROM Enrollments e
 JOIN Students s ON e.StudentID = s.StudentID
 JOIN Courses c ON e.CourseID = c.CourseID
@@ -204,7 +207,6 @@ WHERE c.CourseID=101 OR 107;
 
 SELECT AVG(Credits) AS Average_of_All_Courses FROM Courses;
 
-SELECT * FROM Instructors WHERE DepartmentID=1;
 
 SELECT
     DepartmentID,DepartmentName,
@@ -214,5 +216,48 @@ SELECT
      WHERE c.DepartmentID = d.DepartmentID
     ) AS Number_of_Students
 FROM Departments d;
+
+SELECT 
+    s.StudentID, 
+    s.FirstName, 
+    s.LastName,
+    c.CourseName
+FROM Students s
+JOIN Enrollments e ON s.StudentID=e.StudentID
+JOIN Course c ON c.CourseID=e.CourseID;
+
+
+SELECT
+    DISTINCT
+    s.StudentID, 
+    s.FirstName, 
+    s.LastName,
+    c.CourseName
+FROM Students s
+LEFT JOIN  Enrollments e ON s.StudentID=e.StudentID
+LEFT JOIN  Courses c ON c.CourseID=e.CourseID;
+
+SELECT DISTINCT s.StudentID, s.FirstName, s.LastName, s.Email 
+FROM Students s 
+JOIN Enrollments e ON s.StudentID = e.StudentID 
+WHERE e.CourseID IN (
+    SELECT CourseID 
+    FROM Enrollments 
+    GROUP BY CourseID 
+    HAVING COUNT(DISTINCT StudentID) > 10
+);
+
+SELECT YEAR(EnrollmentDate) AS Extracted_Year FROM Students;
+
+SELECT CONCAT(FirstName,' ',LastName) AS Full_Name FROM  Instructors;
+
+SELECT EnrollmentDate,COUNT(StudentID) as Daily_Count,SUM(COUNT(StudentID)) OVER(ORDER BY EnrollmentDate) AS Running_Total FROM Enrollments GROUP BY EnrollmentDate;
+
+SELECT *,
+CASE 
+WHEN YEAR(CURDATE()) - YEAR(EnrollmentDate) >=4 THEN 'SENIOR'
+ELSE 'JUNIOR'
+END AS Status_of_students
+ FROM Students;
 
 
